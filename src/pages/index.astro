@@ -152,10 +152,13 @@ const filters = [['', 'Tất cả', sports.length], ...Object.entries(STATUS).ma
   .when { display: flex; align-items: center; gap: 0.5rem; }
   .none { padding: 2rem 0.5rem; }
 
-  @media (max-width: 800px) {
+  @media (max-width: 1000px) {
     .cell { height: auto; aspect-ratio: 1; padding: 0; justify-content: center; align-items: center; }
-    .cell .num { font-size: 0.8rem; }
+    .cell .num { font-size: clamp(0.8rem, 2vw, 1.1rem); }
     .cell .name { display: none; }
+  }
+
+  @media (max-width: 800px) {
     .board { padding: 3px; }
     .list a { grid-template-columns: 2.75rem 1fr; gap: 0.15rem 0.75rem; }
     .no { grid-row: span 3; align-self: start; }

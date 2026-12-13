@@ -24,8 +24,9 @@ const facts = [
   ['Chi phí', cost],
   ['Đánh giá', rating && `${rating}/5`],
 ].filter(([, v]) => v);
+const searchUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 const mapUrl = (p: (typeof places)[number]) =>
-  p.maps ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name)}`;
+  p.maps ?? searchUrl(`${p.name}, TP.HCM`);
 ---
 <Base title={`${name} | 100 môn thể thao`} description={`Môn số ${sport.number} trong hành trình 100 môn thể thao: ${name}.`}>
   <header class="court">
@@ -55,7 +56,9 @@ const mapUrl = (p: (typeof places)[number]) =>
               </li>
             ))}
           </ul>
-        ) : <p class="blank">Chưa chọn chỗ chơi.</p>}
+        ) : (
+          <p class="blank">Chưa chọn chỗ chơi. <a href={searchUrl(`${name} TP.HCM`)} target="_blank" rel="noopener">Tìm trên Google Maps</a></p>
+        )}
       </section>
     </div>
     <div class="story">

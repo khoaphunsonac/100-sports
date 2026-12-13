@@ -15,6 +15,9 @@ gear:
 
 # Chơi ở đâu: có thể bỏ trống maps hoặc note
 places:
+  # Nguồn: https://vinwonders.com/vi/wonderpedia/news/truot-bang-o-sai-gon/
+  - name: "Vincom Ice Rink, Landmark 81, 720A Điện Biên Phủ"
+    note: "Tầng B1."
   # - name: Tên sân
   #   maps: https://maps.app.goo.gl/...
   #   note: Nên đi buổi sáng cho vắng

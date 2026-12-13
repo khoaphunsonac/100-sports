@@ -14,6 +14,12 @@ gear:
 
 # Chơi ở đâu: có thể bỏ trống maps hoặc note
 places:
+  # Nguồn: https://vinwonders.com/vi/wonderpedia/news/leo-nui-trong-nha-tphcm/
+  - name: "Push Climbing, 101 Tôn Dật Tiên, Quận 7"
+    note: "Địa chỉ từ bài tổng hợp, gọi hỏi trước khi đi."
+  # Nguồn: https://vinwonders.com/vi/wonderpedia/news/leo-nui-trong-nha-tphcm/
+  - name: "Vertical Academy, 789D đường số 1, Bình An, Quận 2"
+    note: "Nguồn ghi mở 8:00 đến 22:00."
   # - name: Tên sân
   #   maps: https://maps.app.goo.gl/...
   #   note: Nên đi buổi sáng cho vắng

@@ -15,6 +15,9 @@ gear:
 
 # Chơi ở đâu: có thể bỏ trống maps hoặc note
 places:
+  # Nguồn: https://vietnamcoracle.com/top-5-public-swimming-pools-saigon
+  - name: "CLB bơi lội Yết Kiêu, 1 Nguyễn Thị Minh Khai, Quận 1"
+    note: "Hồ 50 m, chia ca theo giờ."
   # - name: Tên sân
   #   maps: https://maps.app.goo.gl/...
   #   note: Nên đi buổi sáng cho vắng

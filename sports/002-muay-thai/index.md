@@ -15,6 +15,9 @@ gear:
 
 # Chơi ở đâu: có thể bỏ trống maps hoặc note
 places:
+  # Nguồn: https://toplist.vn/top-list/dia-chi-hoc-muay-thai-uy-tin-va-chat-luong-tot-nhat-quan-1-tphcm-56324.htm
+  - name: "VSP Boxing, 147 Nguyễn Du, Quận 1"
+    note: "Có lớp Muay Thái. Gọi hỏi lịch trước khi đi."
   # - name: Tên sân
   #   maps: https://maps.app.goo.gl/...
   #   note: Nên đi buổi sáng cho vắng

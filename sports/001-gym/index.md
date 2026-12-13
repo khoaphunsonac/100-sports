@@ -15,6 +15,9 @@ gear:
 
 # Chơi ở đâu: có thể bỏ trống maps hoặc note
 places:
+  # Nguồn: https://toplist.vn/top-list/dia-chi-tap-kickfit-boxing-uy-tin-va-chat-luong-tot-nhat-tai-quan-1-tphcm-56218.htm
+  - name: "CITIGYM, 28 Lê Lợi, Quận 1"
+    note: "Địa chỉ từ bài tổng hợp, gọi hỏi trước khi đi."
   # - name: Tên sân
   #   maps: https://maps.app.goo.gl/...
   #   note: Nên đi buổi sáng cho vắng
