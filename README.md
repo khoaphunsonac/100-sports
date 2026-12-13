@@ -1,0 +1,62 @@
+# 100-sports
+
+Hành trình tự tay chơi thử 100 môn thể thao. Mỗi môn là một thư mục, trang web đọc các thư mục đó và tự dựng bảng theo dõi.
+
+Trang web: https://khoaphunsonac.github.io/100-sports/
+
+## Thư mục
+
+```
+sports/                  Dữ liệu, phần bạn sửa hằng ngày
+  _template/index.md     Mẫu cho môn mới
+  001-gym/
+    index.md             Thông tin và nhật ký
+    images/              Ảnh, tự hiện trên trang
+  002-muay-thai/
+  ...
+src/                     Mã nguồn trang web
+scripts/new-sport.mjs    Lệnh tạo môn mới
+.github/workflows/       Tự đưa trang lên GitHub Pages
+```
+
+Số đầu tên thư mục là số thứ tự trên bảng, từ 001 đến 100.
+
+## Thêm môn
+
+```bash
+npm run new -- "Cầu lông"
+```
+
+Lệnh lấy số trống nhỏ nhất và tạo, ví dụ, `sports/009-cau-long/`.
+
+## Ghi lại một buổi chơi
+
+Mở `sports/<môn>/index.md` và điền:
+
+| Mục | Ý nghĩa |
+| --- | --- |
+| `status` | `du-dinh`, `da-hen` hoặc `da-choi` |
+| `date` | Ngày hẹn hoặc ngày chơi, dạng `2026-12-31` |
+| `cost`, `rating` | Chi phí; điểm từ 1 đến 5 |
+| `gear` | Đồ cần chuẩn bị |
+| `places` | Chỗ chơi: `name`, kèm `maps` (link Google Maps) và `note` nếu có |
+| `videos` | `title` và `url`. YouTube phát ngay trên trang, nơi khác hiện thành link |
+
+Nhật ký viết ở phần dưới dấu `---` thứ hai. Ảnh bỏ vào `images/` (jpg, png, webp, avif). Ảnh HEIC từ iPhone cần đổi sang jpg.
+
+Không đưa file video vào repo vì GitHub chặn file trên 100 MB; `.gitignore` đã bỏ qua mp4, mov, avi, mkv.
+
+## Chạy trên máy
+
+Cần Node 22.12 trở lên.
+
+```bash
+npm install
+npm run dev
+```
+
+Mở http://localhost:4321/100-sports/. Nếu đổi qua lại giữa WSL và Windows, chạy lại `npm install`.
+
+## Đưa lên mạng
+
+Mỗi lần push lên `main`, GitHub Actions tự dựng lại trang và đưa lên GitHub Pages.

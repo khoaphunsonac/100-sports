@@ -1,0 +1,26 @@
+---
+import '@fontsource-variable/saira/wdth.css';
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '../styles/global.css';
+import { REPO, homeUrl } from '../lib/sports';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#1d4f91" />
+    <link rel="icon" href={`${homeUrl}favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body>
+    <slot />
+    <footer>Mỗi môn là một thư mục trong <a href={`${REPO}/tree/main/sports`}>kho dữ liệu trên GitHub</a>.</footer>
+  </body>
+</html>

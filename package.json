@@ -1,0 +1,20 @@
+{
+  "name": "100-sports",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "new": "node scripts/new-sport.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/saira": "^5.3.1",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "astro": "^7.5.1",
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+Thumbs.db
+
+# Video gốc quá nặng cho GitHub: tải lên YouTube/Drive rồi dán link vào index.md
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.insv

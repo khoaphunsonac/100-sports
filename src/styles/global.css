@@ -1,0 +1,49 @@
+/* Màu lấy từ sân cứng: mặt sân xanh dương, viền ngoài xanh lá, vạch trắng, bóng vàng. */
+:root {
+  --court: #1d4f91;
+  --court-deep: #163f76;
+  --apron: #2f6b4f;
+  --line: #fff;
+  --ball: #dcec3f;
+  --ink: #12253d;
+  --ink-soft: #4a5d76;
+  --paper: #f6f9fc;
+  --rule: #cdd8e5;
+  --on-court-soft: #cfdef0;
+  --display: 'Saira Variable', sans-serif;
+  --body: 'Be Vietnam Pro', sans-serif;
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@view-transition { navigation: auto; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; scrollbar-color: var(--court) var(--rule); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--body);
+  accent-color: var(--court);
+}
+::selection { background: var(--ball); color: var(--ink); }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2 { font-family: var(--display); text-wrap: balance; line-height: 1.1; }
+h2 { font-size: 1.5rem; font-weight: 700; font-stretch: 88%; }
+a { color: var(--court); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--court); outline-offset: 3px; }
+.court { background: var(--court); color: #fff; }
+.court a { color: #fff; }
+.court :focus-visible { outline-color: var(--ball); }
+.num { font-family: var(--display); font-variant-numeric: tabular-nums; }
+
+footer { padding: 2rem var(--gutter) 3rem; color: var(--ink-soft); font-size: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { transition: none !important; }
+}
