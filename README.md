@@ -1,4 +1,4 @@
-# 100-sports
+# Bách Môn Nhất Đỉnh
 
 Hành trình tự tay chơi thử 100 môn thể thao. Mỗi môn là một thư mục, trang web đọc các thư mục đó và tự dựng bảng theo dõi.
 

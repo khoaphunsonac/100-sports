@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import SportCalendar from '../components/SportCalendar';
+import { SITE } from '../lib/site';
 import { TOTAL, getSports, summarize } from '../lib/sports';
 
 const sports = (await getSports()).map(summarize);
 const done = sports.filter((s) => s.status === 'da-choi').length;
 ---
-<Base title="100 môn thể thao" description={`Hành trình tự tay chơi thử ${TOTAL} môn thể thao. Đã chơi ${done} môn.`} footer={false}>
+<Base title={SITE} description={`Hành trình tự tay chơi thử ${TOTAL} môn thể thao. Đã chơi ${done} môn.`} footer={false}>
   <main><SportCalendar client:load sports={sports} total={TOTAL} /></main>
 </Base>

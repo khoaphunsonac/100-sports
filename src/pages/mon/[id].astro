@@ -7,6 +7,7 @@ import { Carousel004 } from '../../components/ui/carousel-004';
 import { UnderlineHover } from '../../components/ui/underline-hover';
 import { REPO, formatDate, getSports, homeUrl, iconOf, mapUrl, searchUrl, sportUrl, youtubeEmbed, type Sport } from '../../lib/sports';
 import { photoUrl, photosOf } from '../../lib/photos';
+import { SITE } from '../../lib/site';
 import { STATUS } from '../../lib/status';
 
 export async function getStaticPaths() {
@@ -45,7 +46,7 @@ const facts = [
   ['Đánh giá', rating],
 ].filter(([, v]) => v);
 ---
-<Base title={`${name} | 100 môn thể thao`} description={description ?? `Môn số ${sport.number} trong hành trình 100 môn thể thao: ${name}.`}>
+<Base title={`${name} | ${SITE}`} description={description ?? `Môn số ${sport.number} trong hành trình 100 môn thể thao: ${name}.`}>
   <header class:list={{ 'has-cover': cover }}>
     <nav>
       <a class="btn" href={homeUrl}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 12H5M11 5l-7 7l7 7" /></svg>Bảng 100 môn</a>

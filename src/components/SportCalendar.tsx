@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { Drawer } from '@/components/ui/drawer';
 import { SmoothInput } from '@/components/ui/smooth-input';
 import type { SportSummary } from '@/lib/sports';
+import { SITE } from '@/lib/site';
 import { STATUS, type Status } from '@/lib/status';
 import { cn } from '@/lib/utils';
 import '@/styles/calendar.css';
@@ -140,7 +141,7 @@ export default function SportCalendar({ sports, total }: { sports: SportSummary[
         <button type="button" className="btn" aria-expanded={sidebar} aria-label="Nhóm môn và bộ lọc" onClick={() => setSidebar(!sidebar)}>
           <Line d="M3 6h18M3 12h18M3 18h18" /><span className="label">Nhóm môn</span>
         </button>
-        <h1>{total} môn thể thao</h1>
+        <h1>{SITE}</h1>
         <div className="end">
           {filtered && !sidebar && (
             <button type="button" className="btn cal-reset" onClick={reset} aria-label={`Đang hiện ${visible.size} môn, bấm để hiện tất cả`}>
