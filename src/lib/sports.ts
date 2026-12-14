@@ -25,7 +25,6 @@ export async function getSports(): Promise<Sport[]> {
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const homeUrl = `${base}/`;
 export const sportUrl = (s: Sport) => `${base}/mon/${s.id}/`;
-export const pad = (n: number) => String(n).padStart(3, '0');
 
 // Ngày trong YAML là nửa đêm UTC, phải hiển thị theo UTC để không lệch ngày.
 export const formatDate = (d: Date) =>
@@ -47,7 +46,7 @@ export const searchUrl = (q: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 export const mapUrl = (p: Sport['data']['places'][number]) => p.maps ?? searchUrl(`${p.name}, TP.HCM`);
 
-/** Dữ liệu gọn của một môn, gửi xuống trình duyệt cho danh sách và ngăn xem nhanh. */
+/** Dữ liệu gọn của một môn, gửi xuống trình duyệt cho bảng, sidebar và ngăn xem nhanh. */
 export function summarize(s: Sport) {
   const { name, category, description, tip, status, date, gear, places } = s.data;
   return {
@@ -58,6 +57,8 @@ export function summarize(s: Sport) {
     tip,
     status,
     statusLabel: STATUS[status] + (date ? `, ${formatDate(date)}` : ''),
+    day: date ? formatDate(date).slice(0, 5) : undefined,
+    time: date?.getTime(),
     gear,
     places: places.map((p) => ({ name: p.name, note: p.note, url: mapUrl(p) })),
     searchUrl: searchUrl(`${name} TP.HCM`),

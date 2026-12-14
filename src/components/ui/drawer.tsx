@@ -12,6 +12,7 @@ import {
   useId,
   useRef,
   useSyncExternalStore,
+  type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
@@ -68,6 +69,7 @@ export interface DrawerProps {
   container?: HTMLElement | null;
   className?: string;
   contentClassName?: string;
+  headerStyle?: CSSProperties;
 }
 
 export function Drawer({
@@ -93,6 +95,7 @@ export function Drawer({
   container,
   className,
   contentClassName,
+  headerStyle,
 }: DrawerProps) {
   const mounted = useSyncExternalStore(
     subscribe,
@@ -278,10 +281,10 @@ export function Drawer({
     bottom: { x: 0, y: "100%" },
   } as const;
   const edgeClasses = {
-    left: "inset-y-2 left-2 rounded-l-lg rounded-r-2xl",
-    right: "inset-y-2 right-2 rounded-l-2xl rounded-r-lg",
-    top: "inset-x-2 top-2 rounded-t-lg rounded-b-2xl",
-    bottom: "inset-x-2 bottom-2 rounded-t-2xl rounded-b-lg",
+    left: "inset-y-3 left-3",
+    right: "inset-y-3 right-4",
+    top: "inset-x-3 top-3",
+    bottom: "right-4 bottom-4 left-3",
   } as const;
   const handleClasses = {
     left: "right-0 top-1/2 h-32 w-12 -translate-y-1/2",
@@ -349,11 +352,11 @@ export function Drawer({
             }
             style={
               horizontal
-                ? { width, maxWidth: "calc(100vw - 1rem)" }
-                : { height, maxHeight: "calc(100dvh - 1rem)" }
+                ? { width, maxWidth: "calc(100vw - 1.75rem)" }
+                : { height, maxHeight: "calc(100dvh - 1.75rem)" }
             }
             className={cn(
-              "absolute flex flex-col overflow-hidden border bg-background shadow-2xl outline-none",
+              "absolute flex flex-col overflow-hidden border-[3px] border-foreground bg-white shadow-[6px_6px_0_var(--ink)] outline-none",
               edgeClasses[side],
               className,
             )}
@@ -371,13 +374,13 @@ export function Drawer({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "rounded-full bg-muted-foreground/35",
+                    "bg-foreground",
                     horizontal ? "h-12 w-1" : "h-1 w-12",
                   )}
                 />
               </div>
             ) : null}
-            <header className="flex items-start gap-4 border-b px-6 py-5">
+            <header style={headerStyle} className="flex items-start gap-4 border-b-[3px] border-foreground px-5 py-4">
               <div className="min-w-0 flex-1">
                 <h2
                   id={titleId}
@@ -399,7 +402,7 @@ export function Drawer({
                   type="button"
                   aria-label={closeLabel}
                   onClick={handleClose}
-                  className="grid size-10 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  className="grid size-10 shrink-0 place-items-center cursor-pointer border-[3px] border-foreground bg-white text-foreground transition-colors hover:bg-foreground hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   <svg
                     aria-hidden="true"
@@ -410,7 +413,7 @@ export function Drawer({
                     <path
                       d="M6 6l12 12M18 6 6 18"
                       stroke="currentColor"
-                      strokeWidth="1.75"
+                      strokeWidth="3"
                       strokeLinecap="round"
                     />
                   </svg>
@@ -419,7 +422,7 @@ export function Drawer({
             </header>
             <div
               className={cn(
-                "min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-5",
+                "min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5",
                 contentClassName,
               )}
             >
@@ -428,7 +431,7 @@ export function Drawer({
             {footer ? (
               <footer
                 className={cn(
-                  "flex flex-wrap items-center gap-3 border-t px-6 py-4",
+                  "flex flex-wrap items-center gap-3 border-t-[3px] border-foreground px-5 py-4",
                   footerClasses[footerAlignment],
                 )}
               >

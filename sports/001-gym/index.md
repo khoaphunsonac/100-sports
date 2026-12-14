@@ -2,11 +2,11 @@
 name: "Gym"
 category: Thể lực
 icon: barbell
-description: "Tập với tạ và máy để tăng sức mạnh, cơ bắp và sức bền. Mỗi buổi thường chia theo nhóm cơ, tăng tạ dần qua từng tuần."
-tip: "Buổi đầu ưu tiên học đúng tư thế với mức tạ nhẹ."
-status: du-dinh      # du-dinh | da-hen | da-choi
-date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
-cost:                # Ví dụ: 150.000đ/buổi
+description: "Không chấn thương là được"
+tip: "Không tèo là được"
+status: da-choi      # du-dinh | da-hen | da-choi
+date: 2               # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
+cost: Xách dái đi thôi              # Ví dụ: 150.000đ/buổi
 rating:              # 1 đến 5, điền sau khi chơi
 
 # Cần những gì
@@ -32,3 +32,4 @@ videos:
 ---
 
 <!-- Viết nhật ký ở dưới dòng này. Ảnh thì bỏ vào thư mục images/. -->
+Sao trong video này nhìn mập thế nhỉ ????

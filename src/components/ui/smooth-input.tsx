@@ -175,8 +175,8 @@ export const SmoothInput = forwardRef<HTMLInputElement, SmoothInputProps>(
               onBlur?.(event);
             }}
             className={cn(
-              "h-11 w-full rounded-xl border border-input bg-background px-3 text-base text-foreground shadow-xs outline-none",
-              "placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-4 focus-visible:ring-ring/15",
+              "h-11 w-full border-[3px] border-foreground bg-white px-3 text-base text-foreground outline-none",
+              "placeholder:text-muted-foreground focus-visible:shadow-[4px_4px_0_var(--ink)]",
               "disabled:cursor-not-allowed disabled:opacity-50",
               resolvedInvalid &&
                 "border-destructive focus-visible:border-destructive focus-visible:ring-destructive/15",
@@ -189,7 +189,7 @@ export const SmoothInput = forwardRef<HTMLInputElement, SmoothInputProps>(
             <motion.span
               aria-hidden="true"
               className={cn(
-                "pointer-events-none absolute left-3 top-1/2 h-5 w-px -translate-y-1/2 bg-foreground",
+                "pointer-events-none absolute left-3 top-1/2 h-5 w-0.5 -translate-y-1/2 bg-foreground",
                 caretClassName,
               )}
               style={{ x: reducedMotion ? x : springX }}

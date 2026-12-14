@@ -56,7 +56,7 @@ function Chevron({ direction }: { direction: "left" | "right" }) {
       <path
         d="m15 5-7 7 7 7"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -197,7 +197,7 @@ export function Carousel004({
         aria-roledescription="carousel"
         aria-label="Ảnh"
         tabIndex={0}
-        className="group relative overflow-hidden rounded-sm bg-court-deep outline-none ring-black/10 focus-visible:ring-2 dark:ring-white/20"
+        className="group relative overflow-hidden border-[3px] border-foreground bg-foreground outline-none ring-black/10 focus-visible:ring-2 dark:ring-white/20"
         style={{ aspectRatio }}
         onKeyDown={(event) => {
           if (event.key === "ArrowLeft") {
@@ -247,7 +247,7 @@ export function Carousel004({
           aria-label="Ảnh trước"
           disabled={previousDisabled}
           onClick={() => setActiveIndex(activeIndex - 1)}
-          className="absolute left-4 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/75 text-slate-800 shadow-sm backdrop-blur-md transition-[background-color,opacity,scale] hover:bg-white active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:pointer-events-none disabled:opacity-30 sm:left-6 sm:size-12"
+          className="absolute left-4 top-1/2 grid size-11 -translate-y-1/2 place-items-center cursor-pointer border-[3px] border-foreground bg-white text-foreground transition-colors hover:bg-ball focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:pointer-events-none disabled:opacity-30 sm:left-6 sm:size-12"
         >
           <Chevron direction="left" />
         </button>
@@ -256,7 +256,7 @@ export function Carousel004({
           aria-label="Ảnh sau"
           disabled={nextDisabled}
           onClick={() => setActiveIndex(activeIndex + 1)}
-          className="absolute right-4 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/75 text-slate-800 shadow-sm backdrop-blur-md transition-[background-color,opacity,scale] hover:bg-white active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:pointer-events-none disabled:opacity-30 sm:right-6 sm:size-12"
+          className="absolute right-4 top-1/2 grid size-11 -translate-y-1/2 place-items-center cursor-pointer border-[3px] border-foreground bg-white text-foreground transition-colors hover:bg-ball focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:pointer-events-none disabled:opacity-30 sm:right-6 sm:size-12"
         >
           <Chevron direction="right" />
         </button>
@@ -283,7 +283,7 @@ export function Carousel004({
               initial={false}
               animate={{ width: selected ? 150 : 54 }}
               transition={reducedMotion ? { duration: 0 } : SLIDE_SPRING}
-              className="relative h-full shrink-0 overflow-hidden rounded-md outline-none ring-black/10 focus-visible:ring-2 dark:ring-white/20"
+              className="relative h-full shrink-0 cursor-pointer overflow-hidden border-2 border-foreground outline-none ring-black/10 focus-visible:ring-2 dark:ring-white/20"
             >
               <img
                 src={item.src}
@@ -297,8 +297,8 @@ export function Carousel004({
                 className={cn(
                   "pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset transition-colors",
                   selected
-                    ? "ring-black/25 dark:ring-white/35"
-                    : "ring-black/10 dark:ring-white/10",
+                    ? "ring-transparent"
+                    : "ring-transparent",
                 )}
               />
             </motion.button>

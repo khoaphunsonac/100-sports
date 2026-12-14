@@ -65,4 +65,6 @@ Mỗi lần push lên `main`, GitHub Actions tự dựng lại trang và đưa l
 
 ## Nguồn
 
+Trang chủ là bảng 100 ô vừa khít màn hình. Nhóm môn, tìm kiếm và bộ lọc trạng thái nằm trong sidebar, mở bằng nút menu. Màu ô theo trạng thái: xanh nhạt là dự định, trắng là đã hẹn, vàng là đã chơi. Bảng màu đặt ở đầu `src/styles/global.css`.
+
 Component trong `src/components/ui/` lấy từ [Spider UI](https://spiderui.vercel.app) (MIT) và đã chỉnh lại. Biểu tượng từ [Tabler Icons](https://tabler.io/icons) (MIT).
