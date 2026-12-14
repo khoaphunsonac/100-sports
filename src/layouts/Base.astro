@@ -16,6 +16,8 @@ const { title, description, footer = true } = Astro.props;
     <meta property="og:description" content={description} />
     <meta name="theme-color" content="#1d4f91" />
     <link rel="icon" href={`${homeUrl}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${homeUrl}apple-touch-icon.png`} />
+    <meta name="apple-mobile-web-app-title" content="100 môn" />
   </head>
   <body>
     <slot />
