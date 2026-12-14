@@ -4,10 +4,10 @@ category: Giao lưu
 icon: beer
 description: "Môn đối kháng với chính mình ngày mai. Không cần thể lực, chỉ cần một câu \"làm tí rồi về\" mà không ai tin."
 tip: "Ăn no trước khi ra sân, uống nước lọc xen kẽ và đặt xe về từ lúc còn bấm đúng số nhà."
-status: du-dinh      # du-dinh | da-hen | da-choi
+status: da-hen      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi
-rating:              # 1 đến 5, điền sau khi chơi
+rating:              # Ghi tự do, ví dụ: Vui, mai đau tay
 
 # Cần những gì
 gear:

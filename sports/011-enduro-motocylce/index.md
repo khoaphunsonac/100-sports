@@ -4,10 +4,10 @@ category: Tốc độ
 icon: motorbike
 description: "Chạy mô tô địa hình đường dài qua đất, bùn, dốc và suối. Môn này cần kỹ thuật giữ thăng bằng và sức bền hơn là tốc độ."
 tip: "Đứng trên gác chân khi qua đoạn xấu, nhìn xa về phía trước và đừng đi một mình."
-status: du-dinh      # du-dinh | da-hen | da-choi
+status: da-hen       # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi
-rating:              # 1 đến 5, điền sau khi chơi
+rating:              # Ghi tự do, ví dụ: Vui, mai đau tay
 
 # Cần những gì
 gear:

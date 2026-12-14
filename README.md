@@ -39,7 +39,7 @@ Mở `sports/<môn>/index.md` và điền:
 | `icon` | Tên biểu tượng ở https://tabler.io/icons, ví dụ `ball-tennis`. Tên bắt đầu bằng `x-` là hình tự vẽ trong `src/icons/` |
 | `status` | `du-dinh`, `da-hen` hoặc `da-choi` |
 | `date` | Ngày hẹn hoặc ngày chơi, dạng `2026-12-31` |
-| `cost`, `rating` | Chi phí; điểm từ 1 đến 5 |
+| `cost`, `rating` | Chi phí; đánh giá. Ghi chữ tự do, nên đặt trong ngoặc kép |
 | `gear` | Đồ cần chuẩn bị |
 | `places` | Chỗ chơi: `name`, kèm `maps` (link Google Maps) và `note` nếu có |
 | `videos` | `title` và `url`. YouTube phát ngay trên trang, nơi khác hiện thành link |

@@ -204,6 +204,12 @@ export default function SportCalendar({ sports, total }: { sports: SportSummary[
               <Badge variant={picked.status}>{picked.statusLabel}</Badge>
               <span>Môn số {picked.number}, nhóm {picked.category}</span>
             </div>
+            {(picked.cost || picked.rating) && (
+              <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+                {picked.cost && <><dt>Chi phí</dt><dd className="font-bold">{picked.cost}</dd></>}
+                {picked.rating && <><dt>Đánh giá</dt><dd className="font-bold">{picked.rating}</dd></>}
+              </dl>
+            )}
             {picked.description && <p className="text-lg leading-relaxed">{picked.description}</p>}
             {picked.tip && <div><h3 className="mb-1">Lần đầu chơi</h3><p>{picked.tip}</p></div>}
             {picked.gear.length > 0 && (

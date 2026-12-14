@@ -5,22 +5,20 @@ icon: barbell
 description: "Không chấn thương là được"
 tip: "Không tèo là được"
 status: da-choi      # du-dinh | da-hen | da-choi
-date: 2               # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
-cost: Xách dái đi thôi              # Ví dụ: 150.000đ/buổi
-rating:              # 1 đến 5, điền sau khi chơi
+date: "2024-07-01"               # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
+cost: "Xách dái đi thôi"         # Ví dụ: 150.000đ/buổi
+rating: "leg day/vai gãy"          # Ghi tự do, ví dụ: Vui, mai đau tay
 
 # Cần những gì
 gear:
-  - Quần áo thể thao
-  - Giày đế bằng
-  - Khăn lau mồ hôi
-  - Bình nước
+  - Mặc cái quần
 
 # Chơi ở đâu: có thể bỏ trống maps hoặc note
 places:
   # Nguồn: https://toplist.vn/top-list/dia-chi-tap-kickfit-boxing-uy-tin-va-chat-luong-tot-nhat-tai-quan-1-tphcm-56218.htm
-  - name: "CITIGYM, 28 Lê Lợi, Quận 1"
-    note: "Địa chỉ từ bài tổng hợp, gọi hỏi trước khi đi."
+  - name: "Home gym"
+    maps: https://maps.app.goo.gl/NwbnjMXHRdNzELxa8
+    note: ""
   # - name: Tên sân
   #   maps: https://maps.app.goo.gl/...
   #   note: Nên đi buổi sáng cho vắng

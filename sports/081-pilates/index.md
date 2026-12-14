@@ -7,7 +7,7 @@ tip: "Làm chậm và đúng nhịp thở hiệu quả hơn làm nhiều."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi
-rating:              # 1 đến 5, điền sau khi chơi
+rating:              # Ghi tự do, ví dụ: Vui, mai đau tay
 
 # Cần những gì
 gear:

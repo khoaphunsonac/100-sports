@@ -4,10 +4,10 @@ category: Leo trèo
 icon: x-climb
 description: "Leo các vách thấp không cần dây, bên dưới có nệm dày. Mỗi đường leo là một câu đố về cách đặt tay, đặt chân và chuyển trọng tâm."
 tip: "Dùng lực chân nhiều hơn tay, và học cách rơi trước khi leo cao."
-status: du-dinh      # du-dinh | da-hen | da-choi
+status: da-hen      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi
-rating:              # 1 đến 5, điền sau khi chơi
+rating:              # Ghi tự do, ví dụ: Vui, mai đau tay
 
 # Cần những gì
 gear:

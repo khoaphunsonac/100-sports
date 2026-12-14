@@ -48,7 +48,7 @@ export const mapUrl = (p: Sport['data']['places'][number]) => p.maps ?? searchUr
 
 /** Dữ liệu gọn của một môn, gửi xuống trình duyệt cho bảng, sidebar và ngăn xem nhanh. */
 export function summarize(s: Sport) {
-  const { name, category, description, tip, status, date, gear, places } = s.data;
+  const { name, category, description, tip, status, date, cost, rating, gear, places } = s.data;
   return {
     number: s.number,
     name,
@@ -59,6 +59,8 @@ export function summarize(s: Sport) {
     statusLabel: STATUS[status] + (date ? `, ${formatDate(date)}` : ''),
     day: date ? formatDate(date).slice(0, 5) : undefined,
     time: date?.getTime(),
+    cost,
+    rating,
     gear,
     places: places.map((p) => ({ name: p.name, note: p.note, url: mapUrl(p) })),
     searchUrl: searchUrl(`${name} TP.HCM`),
