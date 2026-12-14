@@ -1,5 +1,4 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import type { ImageMetadata } from 'astro';
 import { iconSvg } from './icons';
 import { STATUS } from './status';
 
@@ -33,16 +32,6 @@ export const formatDate = (d: Date) =>
   d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
 
 export const iconOf = (s: Sport) => iconSvg(s.data.icon, s.id);
-
-const files = import.meta.glob<{ default: ImageMetadata }>(
-  '/sports/*/images/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG}',
-  { eager: true },
-);
-export const imagesOf = (id: string) =>
-  Object.entries(files)
-    .filter(([path]) => path.startsWith(`/sports/${id}/`))
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([, m]) => m.default);
 
 export function youtubeEmbed(url: string) {
   const u = new URL(url);

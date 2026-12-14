@@ -44,7 +44,7 @@ Mở `sports/<môn>/index.md` và điền:
 | `places` | Chỗ chơi: `name`, kèm `maps` (link Google Maps) và `note` nếu có |
 | `videos` | `title` và `url`. YouTube phát ngay trên trang, nơi khác hiện thành link |
 
-Nhật ký viết ở phần dưới dấu `---` thứ hai. Ảnh bỏ vào `images/` (jpg, png, webp, avif). Ảnh HEIC từ iPhone cần đổi sang jpg.
+Nhật ký viết ở phần dưới dấu `---` thứ hai. Ảnh bỏ vào `images/` (jpg, png, webp, avif). Ảnh đầu tiên theo tên file làm ảnh bìa, muốn chọn ảnh khác thì đặt tên `01.jpg`. Dải đen quanh ảnh chụp màn hình được tự cắt, file gốc giữ nguyên. Ảnh HEIC từ iPhone cần đổi sang jpg.
 
 Không đưa file video vào repo vì GitHub chặn file trên 100 MB; `.gitignore` đã bỏ qua mp4, mov, avi, mkv.
 

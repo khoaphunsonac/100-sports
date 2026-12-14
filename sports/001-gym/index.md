@@ -27,8 +27,8 @@ places:
 
 # Link video: YouTube phát ngay trên trang, nơi khác hiện thành link
 videos:
-  # - title: Buổi đầu tiên
-  #   url: https://youtu.be/...
+  - title: Hello world!
+    url: https://youtu.be/BbLJXxv-S24?si=UVkYyhTTWbVoKzwo
 ---
 
 <!-- Viết nhật ký ở dưới dòng này. Ảnh thì bỏ vào thư mục images/. -->
