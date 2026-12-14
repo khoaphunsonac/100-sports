@@ -35,6 +35,8 @@ Mở `sports/<môn>/index.md` và điền:
 
 | Mục | Ý nghĩa |
 | --- | --- |
+| `description`, `tip` | Mô tả môn; điều nên biết cho lần chơi đầu |
+| `icon` | Tên biểu tượng ở https://tabler.io/icons, ví dụ `ball-tennis`. Tên bắt đầu bằng `x-` là hình tự vẽ trong `src/icons/` |
 | `status` | `du-dinh`, `da-hen` hoặc `da-choi` |
 | `date` | Ngày hẹn hoặc ngày chơi, dạng `2026-12-31` |
 | `cost`, `rating` | Chi phí; điểm từ 1 đến 5 |
@@ -60,3 +62,7 @@ Mở http://localhost:4321/100-sports/. Nếu đổi qua lại giữa WSL và Wi
 ## Đưa lên mạng
 
 Mỗi lần push lên `main`, GitHub Actions tự dựng lại trang và đưa lên GitHub Pages.
+
+## Nguồn
+
+Component trong `src/components/ui/` lấy từ [Spider UI](https://spiderui.vercel.app) (MIT) và đã chỉnh lại. Biểu tượng từ [Tabler Icons](https://tabler.io/icons) (MIT).

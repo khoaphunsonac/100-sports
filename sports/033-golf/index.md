@@ -1,6 +1,9 @@
 ---
 name: "Golf"
 category: Chính xác
+icon: golf
+description: "Đưa bóng vào lỗ với số gậy ít nhất có thể. Người mới thường học ở sân tập trước khi ra sân thật."
+tip: "Vung gậy nhẹ và đều, đừng cố đánh xa ngay buổi đầu."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

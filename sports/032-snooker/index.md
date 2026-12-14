@@ -1,6 +1,9 @@
 ---
 name: "Snooker"
 category: Chính xác
+icon: x-snooker
+description: "Chơi trên bàn lớn hơn bida lỗ, với 15 bi đỏ và 6 bi màu. Phải luân phiên ăn bi đỏ rồi bi màu, nên tính trước nhiều nước là lợi thế."
+tip: "Ưu tiên cú đánh chắc chắn, lỗ snooker khá khít."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

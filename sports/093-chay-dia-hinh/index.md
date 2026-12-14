@@ -1,6 +1,9 @@
 ---
 name: "Chạy địa hình"
 category: Ngoài trời
+icon: map-route
+description: "Chạy trên đường mòn, đồi và rừng thay vì mặt đường nhựa. Địa hình thay đổi liên tục nên phải chú ý từng bước chân."
+tip: "Bước ngắn, và đi bộ khi lên dốc cao."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

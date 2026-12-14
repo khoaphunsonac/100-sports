@@ -1,6 +1,9 @@
 ---
 name: "Rowing"
 category: Dưới nước
+icon: x-rowing
+description: "Chèo thuyền dài và hẹp, người ngồi quay lưng về hướng đi. Lực chính đến từ chân, trên ghế trượt."
+tip: "Làm quen động tác trên máy chèo trong phòng gym trước."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

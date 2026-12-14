@@ -1,6 +1,9 @@
 ---
 name: "Trekking rừng"
 category: Ngoài trời
+icon: trekking
+description: "Đi bộ đường dài qua rừng, suối và dốc, có thể trong ngày hoặc cắm trại qua đêm. Sức bền quan trọng hơn tốc độ."
+tip: "Đi cùng người biết đường và báo lịch trình cho người ở nhà."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

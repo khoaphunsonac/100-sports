@@ -1,6 +1,9 @@
 ---
 name: "Chèo kayak"
 category: Dưới nước
+icon: kayak
+description: "Ngồi trong thuyền hẹp và chèo bằng mái hai đầu. Có thể chèo thư giãn trên sông lặng hoặc vượt thác khi đã có kinh nghiệm."
+tip: "Xoay thân người khi chèo để đỡ mỏi tay."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

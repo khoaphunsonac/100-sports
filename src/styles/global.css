@@ -1,3 +1,5 @@
+@import 'tailwindcss';
+
 /* Màu lấy từ sân cứng: mặt sân xanh dương, viền ngoài xanh lá, vạch trắng, bóng vàng. */
 :root {
   --court: #1d4f91;
@@ -13,11 +15,42 @@
   --display: 'Saira Variable', sans-serif;
   --body: 'Be Vietnam Pro', sans-serif;
   --gutter: clamp(1rem, 4vw, 3.5rem);
+  --planned: #9cc1ea;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tên màu mà component Spider UI dùng, nối vào bảng màu sân ở trên. */
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-primary: var(--court);
+  --color-primary-foreground: #fff;
+  --color-secondary: #e6eef7;
+  --color-secondary-foreground: var(--ink);
+  --color-muted: #e6eef7;
+  --color-muted-foreground: var(--ink-soft);
+  --color-border: var(--rule);
+  --color-input: #7d90a8;
+  --color-ring: var(--court);
+  --color-destructive: #b3261e;
+  --color-court: var(--court);
+  --color-court-deep: var(--court-deep);
+  --color-ball: var(--ball);
+  --color-planned: var(--planned);
+  --font-sans: var(--body);
+  --font-display: var(--display);
+  --radius-sm: 3px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --radius-2xl: 6px;
 }
 
 @view-transition { navigation: auto; }
 
+/* Để trong layer base thì class Tailwind của component mới ghi đè được. */
+@layer base {
+*, *::before, *::after { border-color: var(--rule); }
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: light; scrollbar-color: var(--court) var(--rule); -webkit-text-size-adjust: 100%; }
 body {
@@ -33,7 +66,7 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 h1, h2 { font-family: var(--display); text-wrap: balance; line-height: 1.1; }
 h2 { font-size: 1.5rem; font-weight: 700; font-stretch: 88%; }
-a { color: var(--court); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a { color: var(--court); text-decoration-line: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--court); outline-offset: 3px; }
 .court { background: var(--court); color: #fff; }
@@ -42,6 +75,7 @@ a:hover { text-decoration-thickness: 2px; }
 .num { font-family: var(--display); font-variant-numeric: tabular-nums; }
 
 footer { padding: 2rem var(--gutter) 3rem; color: var(--ink-soft); font-size: 0.9rem; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }

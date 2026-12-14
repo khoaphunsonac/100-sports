@@ -1,6 +1,9 @@
 ---
 name: "Go-kart"
 category: Tốc độ
+icon: steering-wheel
+description: "Đua xe nhỏ gầm thấp trên đường đua khép kín. Xe sát mặt đất nên cảm giác tốc độ mạnh hơn con số trên đồng hồ."
+tip: "Phanh trước khi vào cua, rồi mới tăng ga khi ra cua."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

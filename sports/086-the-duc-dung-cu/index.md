@@ -1,6 +1,9 @@
 ---
 name: "Thể dục dụng cụ"
 category: Thể lực
+icon: gymnastics
+description: "Thực hiện động tác trên xà, vòng treo, ngựa và sàn. Đòi hỏi sức mạnh, độ dẻo và khả năng kiểm soát cơ thể."
+tip: "Bắt đầu từ lộn trước, trồng chuối và treo người trên xà."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

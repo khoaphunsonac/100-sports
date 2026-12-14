@@ -1,14 +1,10 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
+import { iconSvg } from './icons';
+import { STATUS } from './status';
 
 export const TOTAL = 100;
 export const REPO = 'https://github.com/khoaphunsonac/100-sports';
-
-export const STATUS = {
-  'du-dinh': 'Dự định',
-  'da-hen': 'Đã hẹn lịch',
-  'da-choi': 'Đã chơi',
-} as const;
 
 export type Sport = CollectionEntry<'sports'> & { number: number };
 
@@ -36,6 +32,8 @@ export const pad = (n: number) => String(n).padStart(3, '0');
 export const formatDate = (d: Date) =>
   d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
 
+export const iconOf = (s: Sport) => iconSvg(s.data.icon, s.id);
+
 const files = import.meta.glob<{ default: ImageMetadata }>(
   '/sports/*/images/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG}',
   { eager: true },
@@ -55,3 +53,27 @@ export function youtubeEmbed(url: string) {
     id = u.searchParams.get('v') ?? u.pathname.match(/^\/(?:shorts|live|embed)\/([^/]+)/)?.[1];
   return id && /^[\w-]{6,}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : undefined;
 }
+
+export const searchUrl = (q: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+export const mapUrl = (p: Sport['data']['places'][number]) => p.maps ?? searchUrl(`${p.name}, TP.HCM`);
+
+/** Dữ liệu gọn của một môn, gửi xuống trình duyệt cho danh sách và ngăn xem nhanh. */
+export function summarize(s: Sport) {
+  const { name, category, description, tip, status, date, gear, places } = s.data;
+  return {
+    number: s.number,
+    name,
+    category: category ?? 'Khác',
+    description,
+    tip,
+    status,
+    statusLabel: STATUS[status] + (date ? `, ${formatDate(date)}` : ''),
+    gear,
+    places: places.map((p) => ({ name: p.name, note: p.note, url: mapUrl(p) })),
+    searchUrl: searchUrl(`${name} TP.HCM`),
+    icon: iconOf(s),
+    url: sportUrl(s),
+  };
+}
+export type SportSummary = ReturnType<typeof summarize>;

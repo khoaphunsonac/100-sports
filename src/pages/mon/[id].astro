@@ -1,45 +1,71 @@
 ---
 import { render } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import { REPO, STATUS, formatDate, getSports, homeUrl, imagesOf, sportUrl, youtubeEmbed, type Sport } from '../../lib/sports';
+import { Badge } from '../../components/ui/badge';
+import { Carousel004 } from '../../components/ui/carousel-004';
+import { UnderlineHover } from '../../components/ui/underline-hover';
+import { REPO, formatDate, getSports, homeUrl, iconOf, imagesOf, mapUrl, searchUrl, sportUrl, youtubeEmbed, type Sport } from '../../lib/sports';
+import { STATUS } from '../../lib/status';
 
 export async function getStaticPaths() {
   const sports = await getSports();
   return sports.map((sport, i) => ({
     params: { id: sport.id },
-    props: { sport, prev: sports[i - 1], next: sports[i + 1] },
+    props: {
+      sport,
+      prev: sports[i - 1],
+      next: sports[i + 1],
+      related: sports.filter((s) => s !== sport && s.data.category && s.data.category === sport.data.category),
+    },
   }));
 }
-interface Props { sport: Sport; prev?: Sport; next?: Sport }
-const { sport, prev, next } = Astro.props;
-const { name, category, status, date, cost, rating, gear, places, videos } = sport.data;
+interface Props { sport: Sport; prev?: Sport; next?: Sport; related: Sport[] }
+const { sport, prev, next, related } = Astro.props;
+const { name, category, description, tip, status, date, cost, rating, gear, places, videos } = sport.data;
 const { Content } = await render(sport);
 const hasDiary = Boolean((sport.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim());
 const images = imagesOf(sport.id);
+const slides = images.length > 1
+  ? await Promise.all(images.map(async (img, i) => ({
+      id: String(i),
+      src: (await getImage({ src: img, width: Math.min(img.width, 1400) })).src,
+      alt: `${name}, ảnh ${i + 1}`,
+    })))
+  : [];
 const facts = [
-  ['Trạng thái', STATUS[status]],
+  ['Môn số', sport.number],
   [status === 'da-choi' ? 'Ngày chơi' : 'Ngày hẹn', date && formatDate(date)],
   ['Nhóm', category],
   ['Chi phí', cost],
   ['Đánh giá', rating && `${rating}/5`],
 ].filter(([, v]) => v);
-const searchUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-const mapUrl = (p: (typeof places)[number]) =>
-  p.maps ?? searchUrl(`${p.name}, TP.HCM`);
 ---
-<Base title={`${name} | 100 môn thể thao`} description={`Môn số ${sport.number} trong hành trình 100 môn thể thao: ${name}.`}>
+<Base title={`${name} | 100 môn thể thao`} description={description ?? `Môn số ${sport.number} trong hành trình 100 môn thể thao: ${name}.`}>
   <header class="court">
-    <nav><a href={homeUrl}>Bảng 100 môn</a><a href={`${REPO}/edit/main/sports/${sport.id}/index.md`}>Sửa trên GitHub</a></nav>
+    <nav>
+      <UnderlineHover client:visible href={homeUrl} underlineColor="#dcec3f">Bảng 100 môn</UnderlineHover>
+      <UnderlineHover client:visible href={`${REPO}/edit/main/sports/${sport.id}/index.md`} underlineColor="#dcec3f">Sửa trên GitHub</UnderlineHover>
+    </nav>
     <div class="head">
-      <span class:list={['plate', 'num', status]} style={`view-transition-name: mon-${sport.number}`} aria-label={`Môn số ${sport.number}`}>{sport.number}</span>
-      <h1>{name}</h1>
+      <span class:list={['plate', status]} style={`view-transition-name: mon-${sport.number}`}><Fragment set:html={iconOf(sport)} /></span>
+      <div>
+        <h1>{name}</h1>
+        <Badge variant={status}>{STATUS[status]}</Badge>
+      </div>
     </div>
+    {description && <p class="lead">{description}</p>}
     <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   </header>
 
   <main>
     <div class="prep">
+      {tip && (
+        <section>
+          <h2>Lần đầu chơi</h2>
+          <p>{tip}</p>
+        </section>
+      )}
       <section>
         <h2>Cần những gì</h2>
         {gear.length ? <ul class="gear">{gear.map((g) => <li>{g}</li>)}</ul> : <p class="blank">Chưa ghi đồ cần chuẩn bị.</p>}
@@ -81,29 +107,41 @@ const mapUrl = (p: (typeof places)[number]) =>
       {images.length > 0 && (
         <section>
           <h2>Ảnh</h2>
-          <div class="photos">
-            {images.map((img, i) => <Image src={img} alt={`${name}, ảnh ${i + 1}`} widths={[400, 800, 1200]} sizes="(max-width: 800px) 100vw, 420px" />)}
-          </div>
+          {slides.length
+            ? <Carousel004 client:visible items={slides} aspectRatio="4 / 3" />
+            : <Image src={images[0]} alt={`${name}, ảnh 1`} widths={[400, 800, 1200]} sizes="(max-width: 800px) 100vw, 800px" />}
         </section>
       )}
     </div>
   </main>
+  {related.length > 0 && (
+    <section class="related">
+      <h2>Cùng nhóm {category}</h2>
+      <ul>
+        {related.map((r) => (
+          <li><a href={sportUrl(r)}><Fragment set:html={iconOf(r)} />{r.data.name}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
   <nav class="pager" aria-label="Môn khác">
-    {prev ? <a href={sportUrl(prev)}>Môn trước: {prev.data.name}</a> : <span></span>}
-    {next && <a href={sportUrl(next)}>Môn sau: {next.data.name}</a>}
+    {prev ? <UnderlineHover client:visible href={sportUrl(prev)}>Môn trước: {prev.data.name}</UnderlineHover> : <span></span>}
+    {next && <UnderlineHover client:visible href={sportUrl(next)}>Môn sau: {next.data.name}</UnderlineHover>}
   </nav>
 </Base>
 
 <style>
   header { padding: 1rem var(--gutter) 2rem; border-bottom: 0.75rem solid var(--apron); }
   nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; }
-  nav a { padding: 0.6rem 0; }
+  nav :global(a) { padding: 0.6rem 0 0.3rem; }
   .head { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem); margin: clamp(1.25rem, 4vw, 2.5rem) 0 1.75rem; }
-  .plate { flex: none; display: grid; place-items: center; min-width: 1.5em; height: 1.5em; padding: 0 0.2em; border: 4px solid #fff; color: var(--ink); font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 700; line-height: 1; }
-  .du-dinh { background: #9cc1ea; }
+  .plate { flex: none; display: grid; place-items: center; width: clamp(5rem, 13vw, 9.5rem); aspect-ratio: 1; border: 4px solid #fff; color: var(--ink); }
+  .plate :global(svg) { width: 72%; height: 72%; stroke-width: 1.4; }
+  .lead { max-width: 62ch; margin-bottom: 1.75rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.6; text-wrap: pretty; }
+  .du-dinh { background: var(--planned); }
   .da-hen { background: #fff; }
   .da-choi { background: var(--ball); }
-  h1 { font-size: clamp(2.2rem, 7vw, 5rem); font-weight: 750; font-stretch: 80%; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  h1 { margin-bottom: 0.6rem; font-size: clamp(2.2rem, 7vw, 5rem); font-weight: 750; font-stretch: 80%; letter-spacing: -0.01em; overflow-wrap: anywhere; }
   dl { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
   dt { font-size: 0.875rem; color: var(--on-court-soft); }
   dd { margin: 0; font-weight: 600; }
@@ -124,8 +162,11 @@ const mapUrl = (p: (typeof places)[number]) =>
   .prose :global(ol) { list-style: decimal; padding-left: 1.5rem; }
   .prose :global(h2), .prose :global(h3) { margin: 1.5em 0 0.4em; font-size: 1.2rem; }
   .prose :global(img) { max-width: 100%; height: auto; }
-  .photos { columns: 2 14rem; column-gap: 0.75rem; }
-  .photos img { display: block; width: 100%; height: auto; margin-bottom: 0.75rem; }
+  .story :global(img) { max-width: 100%; }
+  .related { margin: 0 var(--gutter) 2.5rem; padding-top: 1.25rem; border-top: 2px solid var(--ink); }
+  .related ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+  .related a { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; }
+  .related :global(svg) { width: 1.6rem; height: 1.6rem; stroke-width: 1.75; }
   .pager { margin: 0 var(--gutter); padding-top: 0.75rem; border-top: 2px solid var(--ink); }
 
   @media (max-width: 800px) { main { grid-template-columns: minmax(0, 1fr); } }

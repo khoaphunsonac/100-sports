@@ -1,6 +1,9 @@
 ---
 name: "Parkour"
 category: Leo trèo
+icon: run-sprint
+description: "Di chuyển qua tường, lan can và bậc thang bằng chạy, nhảy và leo. Mục tiêu là đi từ điểm A đến điểm B thật gọn."
+tip: "Tập tiếp đất và lăn vai ở chỗ thấp trước."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

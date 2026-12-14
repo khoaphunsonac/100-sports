@@ -1,6 +1,9 @@
 ---
 name: "Cầu lông"
 category: Vợt
+icon: x-shuttlecock
+description: "Đánh cầu qua lưới bằng vợt nhẹ, chơi đơn hoặc đôi. Nhịp trận rất nhanh, cần phản xạ và di chuyển liên tục."
+tip: "Cầm vợt lỏng tay, chỉ siết lại lúc chạm cầu."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

@@ -1,6 +1,9 @@
 ---
 name: "Patin"
 category: Bánh xe
+icon: roller-skating
+description: "Trượt trên giày có bánh xe, từ dạo công viên đến biểu diễn kỹ thuật. Dễ rủ bạn bè đi cùng."
+tip: "Đeo đủ đồ bảo hộ cổ tay, vì phản xạ khi ngã là chống tay."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

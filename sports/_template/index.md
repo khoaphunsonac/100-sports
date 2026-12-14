@@ -1,6 +1,9 @@
 ---
 name: Tên môn
 category:            # Ví dụ: Võ thuật, Dưới nước, Ngoài trời
+icon:                # Tên biểu tượng ở https://tabler.io/icons, ví dụ: ball-tennis
+description:         # Môn này là gì, chơi thế nào
+tip:                 # Điều nên biết cho lần chơi đầu
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

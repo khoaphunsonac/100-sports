@@ -1,6 +1,9 @@
 ---
 name: "Bóng nước"
 category: Dưới nước
+icon: x-waterpolo
+description: "Hai đội bảy người ném bóng vào khung thành dưới nước, không được chạm đáy hồ. Đây là một trong những môn đòi hỏi thể lực cao nhất."
+tip: "Cần bơi vững và đứng nước được vài phút."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

@@ -1,6 +1,9 @@
 ---
 name: "Futsal"
 category: Bóng
+icon: play-football
+description: "Bóng đá trong nhà, mỗi đội năm người, dùng bóng nhỏ và ít nảy. Trận đấu thiên về kiểm soát bóng và phối hợp ngắn."
+tip: "Dùng gan bàn chân để dừng và kéo bóng."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

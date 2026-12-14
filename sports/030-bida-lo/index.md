@@ -1,6 +1,9 @@
 ---
 name: "Bida lỗ"
 category: Chính xác
+icon: sport-billiard
+description: "Dùng cơ đánh bi trắng để đưa các bi mục tiêu vào sáu lỗ. Phổ biến nhất là thể loại 8 bi và 9 bi."
+tip: "Giữ cơ thẳng và đầu thấp, đánh nhẹ trước khi đánh mạnh."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

@@ -1,6 +1,9 @@
 ---
 name: "Bơi"
 category: Dưới nước
+icon: swimming
+description: "Vận động toàn thân mà ít dồn lực lên khớp. Có bốn kiểu chính: sải, ếch, ngửa và bướm."
+tip: "Tập thở ra dưới nước trước, phần còn lại sẽ dễ hơn nhiều."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

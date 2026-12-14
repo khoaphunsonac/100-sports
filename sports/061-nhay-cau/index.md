@@ -1,6 +1,9 @@
 ---
 name: "Nhảy cầu"
 category: Dưới nước
+icon: cliff-jumping
+description: "Nhảy từ cầu hoặc ván xuống nước, tính điểm theo độ khó và tư thế tiếp nước. Cần hồ đủ sâu và có người hướng dẫn."
+tip: "Bắt đầu từ thành hồ, tăng độ cao từng chút một."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

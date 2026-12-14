@@ -1,6 +1,9 @@
 ---
 name: "Bowling"
 category: Chính xác
+icon: bowling
+description: "Lăn bóng nặng trên đường gỗ để làm đổ mười ki. Một ván có mười lượt, nhìn đơn giản nhưng cần lực đều và hướng chuẩn."
+tip: "Chọn bóng vừa tay và nhắm vào mũi tên trên đường băng, không nhắm vào ki."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

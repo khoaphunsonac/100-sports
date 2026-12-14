@@ -1,6 +1,9 @@
 ---
 name: "Cử tạ"
 category: Thể lực
+icon: weight
+description: "Hai động tác thi đấu Olympic là cử giật và cử đẩy, đưa tạ từ sàn lên qua đầu. Cần sức mạnh, tốc độ và độ dẻo."
+tip: "Tập với thanh đòn không hoặc gậy nhựa cho đến khi thuần động tác."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

@@ -1,6 +1,9 @@
 ---
 name: "Bóng chuyền bãi biển"
 category: Bóng
+icon: play-volleyball
+description: "Bóng chuyền hai người mỗi đội, chơi trên cát. Cát làm mỗi bước chạy và cú nhảy nặng hơn nhiều so với sân cứng."
+tip: "Chơi sáng sớm hoặc chiều muộn để cát đỡ nóng."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

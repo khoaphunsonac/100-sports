@@ -1,6 +1,9 @@
 ---
 name: "Boxing"
 category: Võ thuật
+icon: x-boxing
+description: "Môn đối kháng chỉ dùng tay, kết hợp đòn đấm, di chuyển và né tránh. Buổi tập giúp tăng thể lực rất nhanh."
+tip: "Học cách quấn tay và đứng thủ trước khi đấm mạnh."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

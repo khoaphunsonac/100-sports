@@ -1,6 +1,9 @@
 ---
 name: "Kickboxing"
 category: Võ thuật
+icon: karate
+description: "Kết hợp đòn tay của boxing và đòn chân. Nhiều phòng có lớp cho người mới, tập theo nhịp và không cần đối kháng."
+tip: "Khởi động kỹ phần hông trước khi đá cao."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

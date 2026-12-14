@@ -1,6 +1,9 @@
 ---
 name: "Bóng bàn"
 category: Vợt
+icon: ping-pong
+description: "Đánh quả bóng nhẹ qua lưới trên bàn. Sân nhỏ nhưng tốc độ cao, độ xoáy của bóng quyết định phần lớn điểm số."
+tip: "Tập giữ bóng trong bàn đều tay trước khi thử đánh xoáy."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

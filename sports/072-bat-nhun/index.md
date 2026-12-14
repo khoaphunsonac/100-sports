@@ -1,6 +1,9 @@
 ---
 name: "Bạt nhún"
 category: Thể lực
+icon: x-trampoline
+description: "Nhảy trên sàn bạt nhún, nhào lộn và ném bóng giữa không trung. Vui, mệt nhanh và hợp đi theo nhóm."
+tip: "Mỗi bạt chỉ một người nhảy, và đừng thử lộn ngay."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

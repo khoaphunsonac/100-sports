@@ -1,6 +1,9 @@
 ---
 name: "Pilates"
 category: Thể lực
+icon: stretching-2
+description: "Các bài tập kiểm soát tập trung vào cơ bụng, lưng và hông. Có thể tập trên thảm hoặc trên máy reformer có lò xo."
+tip: "Làm chậm và đúng nhịp thở hiệu quả hơn làm nhiều."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

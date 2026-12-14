@@ -1,6 +1,9 @@
 ---
 name: "Lướt sóng"
 category: Dưới nước
+icon: x-surf
+description: "Dùng ván để cưỡi sóng vào bờ. Phần lớn thời gian là bơi ra và chờ sóng, nhưng vài giây đứng được trên ván rất đáng."
+tip: "Tập động tác bật dậy trên cát trước khi xuống nước."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

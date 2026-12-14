@@ -1,6 +1,9 @@
 ---
 name: "Bóng ném"
 category: Bóng
+icon: play-handball
+description: "Mỗi đội bảy người, dùng tay chuyền và ném bóng vào khung thành. Tốc độ cao, có va chạm và nhiều pha bật nhảy dứt điểm."
+tip: "Bắt bóng bằng cả hai tay trước khi nghĩ đến cú ném."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

@@ -1,6 +1,9 @@
 ---
 name: "MMA"
 category: Võ thuật
+icon: x-mma
+description: "Võ tổng hợp, kết hợp đánh đứng, vật và khóa siết trong cùng một trận. Người tập phải học nhiều môn võ cùng lúc."
+tip: "Đập tay xin thua sớm khi bị khóa, đừng cố chịu."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

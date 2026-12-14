@@ -1,6 +1,9 @@
 ---
 name: "Bida carom"
 category: Chính xác
+icon: x-carom
+description: "Bàn không có lỗ, chơi với ba bi. Người chơi ghi điểm khi bi của mình chạm cả hai bi còn lại, ở thể loại ba băng còn phải chạm băng ít nhất ba lần."
+tip: "Bắt đầu bằng bida libre trước khi thử ba băng."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

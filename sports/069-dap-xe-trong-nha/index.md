@@ -1,6 +1,9 @@
 ---
 name: "Đạp xe trong nhà"
 category: Thể lực
+icon: x-spin
+description: "Đạp xe cố định theo nhạc và hiệu lệnh của huấn luyện viên. Mỗi lớp thường 45 đến 60 phút, đốt nhiều năng lượng."
+tip: "Nhờ huấn luyện viên chỉnh chiều cao yên trước khi bắt đầu."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

@@ -1,6 +1,9 @@
 ---
 name: "Bouldering"
 category: Leo trèo
+icon: x-climb
+description: "Leo các vách thấp không cần dây, bên dưới có nệm dày. Mỗi đường leo là một câu đố về cách đặt tay, đặt chân và chuyển trọng tâm."
+tip: "Dùng lực chân nhiều hơn tay, và học cách rơi trước khi leo cao."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

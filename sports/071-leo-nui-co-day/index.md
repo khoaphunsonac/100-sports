@@ -1,6 +1,9 @@
 ---
 name: "Leo núi có dây"
 category: Leo trèo
+icon: mountain
+description: "Leo vách cao với đai và dây an toàn, một người leo và một người giữ dây bên dưới. Cao hơn bouldering nên cần sức bền và tinh thần vững."
+tip: "Luôn kiểm tra chéo nút dây và khóa đai trước khi leo."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

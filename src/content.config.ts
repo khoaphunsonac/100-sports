@@ -17,6 +17,9 @@ const sports = defineCollection({
     .object({
       name: z.string().min(1),
       category: text,
+      icon: text,
+      description: text,
+      tip: text,
       status: z.enum(['du-dinh', 'da-hen', 'da-choi']),
       date: z.date().nullish(),
       cost: text,

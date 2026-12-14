@@ -1,6 +1,9 @@
 ---
 name: "Golf 3D"
 category: Chính xác
+icon: x-golf-sim
+description: "Đánh bóng thật vào màn hình, cảm biến tính đường bay và mô phỏng sân golf. Chơi trong phòng lạnh nên không phụ thuộc thời tiết."
+tip: "Đi nhóm hai đến bốn người để chia tiền phòng."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

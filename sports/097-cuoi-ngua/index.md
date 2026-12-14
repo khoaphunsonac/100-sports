@@ -1,6 +1,9 @@
 ---
 name: "Cưỡi ngựa"
 category: Ngoài trời
+icon: horse
+description: "Điều khiển ngựa bằng dây cương, chân và trọng tâm cơ thể. Ngoài kỹ thuật, bạn còn học cách hiểu và tạo lòng tin với ngựa."
+tip: "Tiếp cận ngựa từ phía vai, không đi vòng sát sau lưng."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

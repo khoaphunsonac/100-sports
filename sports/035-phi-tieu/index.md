@@ -1,6 +1,9 @@
 ---
 name: "Phi tiêu"
 category: Chính xác
+icon: target-arrow
+description: "Ném phi tiêu vào bảng tròn chia điểm. Thể loại phổ biến là 501, trừ dần điểm về đúng 0."
+tip: "Giữ thân người yên, chỉ cẳng tay chuyển động."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

@@ -1,6 +1,9 @@
 ---
 name: "Trượt tuyết trong nhà"
 category: Trên băng
+icon: snowboarding
+description: "Trượt trên dốc tuyết nhân tạo giữa Sài Gòn. Dốc ngắn nhưng đủ để biết cảm giác trượt trên tuyết."
+tip: "Mang đồ ấm và găng tay, bên trong lạnh hơn bạn nghĩ."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

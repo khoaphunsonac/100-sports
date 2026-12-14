@@ -1,6 +1,9 @@
 ---
 name: "Chèo SUP"
 category: Dưới nước
+icon: x-sup
+description: "Đứng trên ván lớn và chèo bằng mái chèo dài. Nhịp chậm, hợp để ngắm sông, nhưng vẫn tập được cơ bụng và thăng bằng."
+tip: "Quỳ trên ván cho quen rồi mới đứng lên, luôn mặc áo phao."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

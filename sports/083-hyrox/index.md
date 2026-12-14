@@ -1,6 +1,9 @@
 ---
 name: "Hyrox"
 category: Thể lực
+icon: stopwatch
+description: "Cuộc đua gồm tám lượt chạy 1 km, xen giữa là tám trạm thể lực như đẩy xe tạ và chèo máy. Ai cũng thi cùng một thứ tự bài."
+tip: "Giữ sức ở những lượt chạy đầu."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

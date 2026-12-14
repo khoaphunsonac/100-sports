@@ -1,6 +1,9 @@
 ---
 name: "Đấu vật"
 category: Võ thuật
+icon: x-wrestling
+description: "Khống chế đối thủ bằng các đòn ôm, quật và ghì, không có đòn đấm đá. Rất tốn sức dù mỗi hiệp chỉ kéo dài vài phút."
+tip: "Học cách ngã an toàn trước khi tập quật."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

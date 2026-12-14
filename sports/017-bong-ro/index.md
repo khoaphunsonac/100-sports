@@ -1,6 +1,9 @@
 ---
 name: "Bóng rổ"
 category: Bóng
+icon: ball-basketball
+description: "Hai đội năm người tìm cách đưa bóng vào rổ đối phương. Kết hợp dẫn bóng, chuyền, ném và bật nhảy."
+tip: "Tập dẫn bóng mà không nhìn xuống tay."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

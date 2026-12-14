@@ -1,6 +1,9 @@
 ---
 name: "Bắn súng sơn"
 category: Chính xác
+icon: spray
+description: "Hai đội đối đầu bằng súng bắn viên sơn, thường theo kịch bản cướp cờ hoặc tiêu diệt. Trúng đạn hơi rát nhưng rất vui."
+tip: "Không bao giờ tháo mặt nạ khi còn trong sân."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

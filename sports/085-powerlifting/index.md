@@ -1,6 +1,9 @@
 ---
 name: "Powerlifting"
 category: Thể lực
+icon: x-powerlifting
+description: "Thi sức mạnh tối đa ở ba bài: squat, đẩy ngực và deadlift. Tiến bộ đo bằng con số rõ ràng nên rất dễ gây nghiện."
+tip: "Luôn có người đỡ hoặc thanh an toàn khi đẩy nặng."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

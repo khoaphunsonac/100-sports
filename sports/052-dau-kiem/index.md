@@ -1,6 +1,9 @@
 ---
 name: "Đấu kiếm"
 category: Võ thuật
+icon: swords
+description: "Hai người dùng kiếm chạm vào vùng tính điểm của đối phương. Có ba loại kiếm: liễu, ba cạnh và chém, mỗi loại một luật riêng."
+tip: "Tập bước chân trước, kiếm sau."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

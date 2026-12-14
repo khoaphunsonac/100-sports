@@ -1,6 +1,9 @@
 ---
 name: "Gym"
 category: Thể lực
+icon: barbell
+description: "Tập với tạ và máy để tăng sức mạnh, cơ bắp và sức bền. Mỗi buổi thường chia theo nhóm cơ, tăng tạ dần qua từng tuần."
+tip: "Buổi đầu ưu tiên học đúng tư thế với mức tạ nhẹ."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

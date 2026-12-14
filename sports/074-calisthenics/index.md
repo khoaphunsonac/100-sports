@@ -1,6 +1,9 @@
 ---
 name: "Calisthenics"
 category: Thể lực
+icon: x-pullup
+description: "Tập với trọng lượng cơ thể trên xà đơn, xà kép và mặt đất. Không tốn tiền phòng tập, từ hít đất đến các tư thế giữ người ngang."
+tip: "Chưa kéo xà được thì dùng dây kháng lực hỗ trợ."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

@@ -1,6 +1,9 @@
 ---
 name: "Muay Thái"
 category: Võ thuật
+icon: x-muay
+description: "Môn võ của Thái Lan, dùng cả tay, chân, gối và chỏ. Một buổi tập thường có nhảy dây, đấm đá bao và đỡ đích với huấn luyện viên."
+tip: "Cắt ngắn móng chân và uống đủ nước, buổi tập rất tốn sức."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

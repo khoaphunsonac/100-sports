@@ -1,6 +1,9 @@
 ---
 name: "Bắn cung"
 category: Chính xác
+icon: bow
+description: "Kéo cung và bắn tên vào bia tròn. Môn này cần sự tập trung, nhịp thở đều và động tác lặp lại chính xác."
+tip: "Kéo dây bằng cơ lưng, không gồng cánh tay."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

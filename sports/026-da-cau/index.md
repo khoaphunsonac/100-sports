@@ -1,6 +1,9 @@
 ---
 name: "Đá cầu"
 category: Bóng
+icon: feather
+description: "Giữ quả cầu trên không bằng chân, đầu gối hoặc thân người. Có thể chơi vòng tròn ngoài công viên hoặc thi đấu qua lưới."
+tip: "Tâng bằng lòng trong bàn chân, mắt luôn nhìn cầu."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

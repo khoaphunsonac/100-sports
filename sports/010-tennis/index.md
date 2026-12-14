@@ -1,6 +1,9 @@
 ---
 name: "Tennis"
 category: Vợt
+icon: ball-tennis
+description: "Hai bên đánh bóng qua lưới trên sân rộng. Môn này đòi hỏi kỹ thuật vung vợt, sức bền và khả năng đọc đường bóng."
+tip: "Bắt đầu bằng đánh qua lại gần lưới trước khi lùi về cuối sân."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

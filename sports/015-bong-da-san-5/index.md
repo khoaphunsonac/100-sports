@@ -1,6 +1,9 @@
 ---
 name: "Bóng đá sân 5"
 category: Bóng
+icon: ball-football
+description: "Bóng đá mỗi đội năm người trên sân cỏ nhân tạo. Sân nhỏ nên ai cũng được chạm bóng nhiều và phải vừa công vừa thủ."
+tip: "Chuyền sớm rồi di chuyển, đừng giữ bóng quá lâu."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

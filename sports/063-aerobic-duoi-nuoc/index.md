@@ -1,6 +1,9 @@
 ---
 name: "Aerobic dưới nước"
 category: Dưới nước
+icon: x-aqua
+description: "Tập theo nhạc trong hồ nước ngang ngực. Nước vừa đỡ cơ thể vừa tạo lực cản nên nhẹ khớp mà vẫn tốn sức."
+tip: "Không cần biết bơi, chỉ cần hồ có mực nước đứng được."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

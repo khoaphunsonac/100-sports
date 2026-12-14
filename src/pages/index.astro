@@ -1,23 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
-import { STATUS, TOTAL, formatDate, getSports, pad, sportUrl } from '../lib/sports';
+import SportBrowser from '../components/SportBrowser';
+import { TextRoll } from '../components/ui/text-roll';
+import { TOTAL, formatDate, getSports, iconOf, sportUrl, summarize } from '../lib/sports';
+import { STATUS } from '../lib/status';
 
 const sports = await getSports();
 const byNumber = new Map(sports.map((s) => [s.number, s]));
-const count = (status: string) => sports.filter((s) => s.data.status === status).length;
-const done = count('da-choi');
+const done = sports.filter((s) => s.data.status === 'da-choi').length;
 const next = sports
   .filter((s) => s.data.status === 'da-hen' && s.data.date)
   .sort((a, b) => a.data.date!.getTime() - b.data.date!.getTime())[0];
-const filters = [['', 'Tất cả', sports.length], ...Object.entries(STATUS).map(([k, v]) => [k, v, count(k)])];
+
+// Năm tên ngắn rải đều trong danh sách, lật qua một lượt rồi dừng ở môn sắp chơi (nếu có).
+const short = sports.filter((s) => s.data.name.length <= 10);
+const picks = [0.9, 0.1, 0.7, 0.3, 0.5].map((x) => short[Math.floor(x * short.length)]);
+const roll = [...new Set([...picks.slice(0, next ? 4 : 5), next])]
+  .filter((s) => s !== undefined)
+  .map((s) => s.data.name.charAt(0).toLowerCase() + s.data.name.slice(1));
 ---
 <Base title="100 môn thể thao" description={`Hành trình tự tay chơi thử 100 môn thể thao. Đã chơi ${done} môn.`}>
   <header class="court">
     <div class="intro">
-      <h1>Chơi thử 100 môn thể thao</h1>
+      <h1>
+        <span class="sr-only">Chơi thử 100 môn thể thao</span>
+        <span aria-hidden="true">Chơi thử <TextRoll client:load items={roll} loop={false} interval={1100} className="text-ball" /><br />và {TOTAL - 1} môn thể thao khác</span>
+      </h1>
       <div class="state">
         <p>Đã chơi <strong>{done}</strong> môn, còn <strong>{TOTAL - done}</strong> môn nữa.</p>
-        {next && <p>Sắp tới: <a href={sportUrl(next)}>{next.data.name}</a>, {formatDate(next.data.date!)}.</p>}
+        {next
+          ? <p>Sắp tới: <a href={sportUrl(next)}>{next.data.name}</a>, {formatDate(next.data.date!)}.</p>
+          : <p>Bấm vào một ô để xem nhanh môn đó.</p>}
       </div>
     </div>
     <div class="apron">
@@ -29,11 +42,13 @@ const filters = [['', 'Tất cả', sports.length], ...Object.entries(STATUS).ma
               {s ? (
                 <a
                   href={sportUrl(s)}
+                  data-number={n}
                   class:list={['cell', s.data.status]}
                   style={`view-transition-name: mon-${n}`}
                   aria-label={`${n}. ${s.data.name}, ${STATUS[s.data.status].toLowerCase()}`}
                 >
                   <span class="num">{n}</span>
+                  <Fragment set:html={iconOf(s)} />
                   <span class="name">{s.data.name}</span>
                 </a>
               ) : (
@@ -52,118 +67,44 @@ const filters = [['', 'Tất cả', sports.length], ...Object.entries(STATUS).ma
 
   <main>
     <h2>Danh sách môn</h2>
-    <div class="tools">
-      <div class="filters" role="group" aria-label="Lọc theo trạng thái">
-        {filters.map(([k, v, c], i) => (
-          <button type="button" data-status={k} aria-pressed={i === 0 ? 'true' : 'false'}>{v} {c}</button>
-        ))}
-      </div>
-      <input type="search" id="q" placeholder="Tìm tên môn, nhóm, địa điểm" aria-label="Tìm môn" />
-    </div>
-    <ul class="list">
-      {sports.map((s) => {
-        const { name, category, status, date, places, gear, videos } = s.data;
-        return (
-          <li data-status={status} data-text={[name, category, ...places.map((p) => p.name)].filter(Boolean).join(' ')}>
-            <a href={sportUrl(s)}>
-              <span class="no num">{pad(s.number)}</span>
-              <span class="title"><b>{name}</b>{category && <small>{category}</small>}</span>
-              <span class="place">{places[0]?.name ?? 'Chưa có chỗ chơi'}</span>
-              <span class="meta">{gear.length} món đồ, {videos.length} video</span>
-              <span class="when"><i class:list={['swatch', status]}></i>{STATUS[status]}{date && `, ${formatDate(date)}`}</span>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-    <p class="none" id="none" role="status" hidden>Không có môn nào khớp. Thử bỏ bớt bộ lọc hoặc từ khóa.</p>
+    <SportBrowser client:load sports={sports.map(summarize)} />
   </main>
 </Base>
 
-<script>
-  const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
-  const rows = [...document.querySelectorAll<HTMLElement>('.list > li')].map((el) => ({ el, text: fold(el.dataset.text!) }));
-  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filters button')];
-  const q = document.querySelector<HTMLInputElement>('#q')!;
-  const none = document.querySelector<HTMLElement>('#none')!;
-  let status = '';
-  function apply() {
-    const needle = fold(q.value.trim());
-    let shown = 0;
-    for (const { el, text } of rows) {
-      el.hidden = Boolean(status && el.dataset.status !== status) || !text.includes(needle);
-      if (!el.hidden) shown++;
-    }
-    none.hidden = shown > 0;
-  }
-  for (const b of buttons)
-    b.addEventListener('click', () => {
-      status = b.dataset.status ?? '';
-      for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
-      apply();
-    });
-  q.addEventListener('input', apply);
-</script>
-
 <style>
   header { padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) 1.75rem; }
-  .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 0.75rem 3rem; margin-bottom: 1.75rem; }
-  h1 { font-size: clamp(2.1rem, 5vw, 4rem); font-weight: 750; font-stretch: 80%; letter-spacing: -0.01em; }
+  .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; margin-bottom: 1.75rem; }
+  h1 { font-size: clamp(2rem, 5.4vw, 4.5rem); font-weight: 750; font-stretch: 80%; letter-spacing: -0.01em; }
   .state { font-size: 1.05rem; }
 
   .apron { background: var(--apron); padding: clamp(0.5rem, 1.6vw, 1.5rem); }
   .board { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; padding: 4px; background: var(--line); }
-  .cell { display: flex; flex-direction: column; justify-content: space-between; height: 4.6rem; padding: 0.4rem 0.55rem; text-decoration: none; overflow: hidden; }
+  .cell { display: grid; grid-template: auto 1fr / 1fr auto; height: 6.25rem; padding: 0.45rem 0.55rem; text-decoration: none; overflow: hidden; }
   .cell .num { font-weight: 600; font-size: 0.95rem; line-height: 1.2; }
-  .cell .name { font-weight: 600; font-size: clamp(0.7rem, 1.05vw, 0.95rem); line-height: 1.2; }
+  .cell :global(svg) { width: 2.1rem; height: 2.1rem; stroke-width: 1.6; transition: transform 0.35s var(--ease); }
+  .cell .name { grid-column: 1 / -1; align-self: end; font-weight: 600; font-size: clamp(0.7rem, 1.05vw, 0.95rem); line-height: 1.2; }
   .empty { background: var(--court); }
   .cell.empty { color: #a9c4e4; }
-  .du-dinh { background: #9cc1ea; }
+  .du-dinh { background: var(--planned); }
   .da-hen { background: #fff; }
   .da-choi { background: var(--ball); }
   .court a.cell { color: var(--ink); transition: box-shadow 0.35s var(--ease); }
   .court a.cell:hover { box-shadow: inset 0 -0.45rem 0 var(--apron); }
+  .court a.cell:hover :global(svg) { transform: scale(1.18) rotate(-6deg); }
   .cell:focus-visible { outline-offset: -4px; outline-color: var(--court-deep) !important; }
 
   .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 1rem; font-size: 0.9rem; }
   .legend li { display: flex; align-items: center; gap: 0.5rem; }
   .swatch { flex: none; width: 0.9rem; height: 0.9rem; border: 1px solid #fff; }
-  main .swatch { border-color: var(--ink); }
 
   main { padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) 2rem; }
-  .tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; margin: 1.25rem 0 1rem; }
-  .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  button, input { font: inherit; color: inherit; min-height: 2.75rem; border: 1px solid #7d90a8; border-radius: 3px; background: #fff; padding: 0 0.9rem; }
-  button { cursor: pointer; }
-  button:hover { border-color: var(--court); color: var(--court); }
-  button[aria-pressed='true'] { background: var(--court); border-color: var(--court); color: #fff; }
-  input { width: min(100%, 20rem); }
-  input::placeholder { color: var(--ink-soft); opacity: 1; }
-
-  .list { border-top: 2px solid var(--ink); }
-  .list > li { border-bottom: 1px solid var(--rule); }
-  .list a { display: grid; grid-template-columns: 3.5rem 1.3fr 1.5fr 1.2fr 13.5rem; gap: 0 1.25rem; align-items: center; padding: 0.85rem 0.5rem; color: inherit; text-decoration: none; }
-  .list a:hover { background: #e6eef7; }
-  .no { font-weight: 600; font-size: 1.2rem; color: var(--court); }
-  .title b { display: block; font-weight: 600; font-size: 1.05rem; }
-  .title small { font-size: 0.875rem; color: var(--ink-soft); }
-  .place, .meta, .when { font-size: 0.925rem; }
-  .place, .meta { color: var(--ink-soft); }
-  .when { display: flex; align-items: center; gap: 0.5rem; }
-  .none { padding: 2rem 0.5rem; }
+  h2 { margin-bottom: 1.25rem; }
 
   @media (max-width: 1000px) {
-    .cell { height: auto; aspect-ratio: 1; padding: 0; justify-content: center; align-items: center; }
+    .cell { height: auto; aspect-ratio: 1; padding: 0; grid-template: 1fr / 1fr; place-items: center; }
     .cell .num { font-size: clamp(0.8rem, 2vw, 1.1rem); }
-    .cell .name { display: none; }
+    .cell .name, a.cell .num { display: none; }
+    .cell :global(svg) { width: 68%; height: 68%; stroke-width: 1.75; }
   }
-
-  @media (max-width: 800px) {
-    .board { padding: 3px; }
-    .list a { grid-template-columns: 2.75rem 1fr; gap: 0.15rem 0.75rem; }
-    .no { grid-row: span 3; align-self: start; }
-    .place, .meta, .when { grid-column: 2; }
-    .meta { display: none; }
-    input { width: 100%; }
-  }
+  @media (max-width: 800px) { .board { padding: 3px; } }
 </style>

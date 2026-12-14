@@ -1,6 +1,9 @@
 ---
 name: "Câu cá"
 category: Ngoài trời
+icon: fish-hook
+description: "Môn của sự kiên nhẫn: chọn mồi, thả câu và chờ. Ở hồ dịch vụ, người mới có thể thuê cần và hỏi kinh nghiệm chủ hồ."
+tip: "Hỏi trước quy định của hồ về việc mang cá về."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

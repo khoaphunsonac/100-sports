@@ -1,6 +1,9 @@
 ---
 name: "Yoga"
 category: Thể lực
+icon: yoga
+description: "Chuỗi tư thế kết hợp hơi thở để tăng độ dẻo, thăng bằng và thư giãn. Có nhiều trường phái, từ nhẹ nhàng đến rất tốn sức."
+tip: "Không cần dẻo sẵn, dừng lại khi thấy đau."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

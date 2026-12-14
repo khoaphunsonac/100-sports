@@ -1,6 +1,9 @@
 ---
 name: "CrossFit"
 category: Thể lực
+icon: x-kettlebell
+description: "Kết hợp cử tạ, thể dục dụng cụ và vận động sức bền trong các bài tập cường độ cao. Bài tập đổi mỗi ngày."
+tip: "Giảm tạ theo hướng dẫn, đừng chạy theo người bên cạnh."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

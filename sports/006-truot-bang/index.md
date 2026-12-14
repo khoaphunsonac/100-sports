@@ -1,6 +1,9 @@
 ---
 name: "Trượt băng"
 category: Trên băng
+icon: ice-skating
+description: "Lướt trên mặt băng bằng giày có lưỡi thép. Cái khó ban đầu là giữ thăng bằng và biết dừng lại."
+tip: "Khuỵu gối, nhìn về phía trước và mang tất dài qua cổ giày."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

@@ -1,6 +1,9 @@
 ---
 name: "Đạp xe địa hình"
 category: Bánh xe
+icon: bike
+description: "Đạp xe trên đường đất, dốc và đoạn gập ghềnh. Vừa cần sức chân vừa cần kỹ thuật giữ thăng bằng."
+tip: "Hạ yên khi xuống dốc và nhìn xa hơn bánh trước."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi

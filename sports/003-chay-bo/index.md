@@ -1,6 +1,9 @@
 ---
 name: "Chạy bộ"
 category: Ngoài trời
+icon: run
+description: "Môn dễ bắt đầu nhất trong danh sách: chỉ cần một đôi giày và một cung đường. Chạy đều giúp tim khỏe và tăng sức bền."
+tip: "Chạy chậm đến mức vẫn nói chuyện được, xen kẽ đi bộ nếu mệt."
 status: du-dinh      # du-dinh | da-hen | da-choi
 date:                # Ngày hẹn hoặc ngày chơi, dạng 2026-12-31
 cost:                # Ví dụ: 150.000đ/buổi
