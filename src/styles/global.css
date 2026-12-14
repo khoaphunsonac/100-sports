@@ -11,7 +11,7 @@
   --soft: #4a5d76;
   --edge: 3px solid var(--ink);
   --shadow: 5px 5px 0 var(--ink);
-  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --gutter: max(clamp(1rem, 4vw, 3.5rem), env(safe-area-inset-left), env(safe-area-inset-right));
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -43,8 +43,8 @@
 
 /* Để trong layer base thì class Tailwind của component mới ghi đè được. */
 @layer base {
-  html { color-scheme: light; scrollbar-color: var(--ink) var(--paper); -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 450 1rem/1.55 'Archivo Variable', sans-serif; accent-color: var(--ink); }
+  html { color-scheme: light; background: var(--court); -webkit-tap-highlight-color: transparent; scrollbar-color: var(--ink) var(--paper); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; touch-action: manipulation; background: var(--paper); color: var(--ink); font: 450 1rem/1.55 'Archivo Variable', sans-serif; accent-color: var(--ink); }
   ::selection { background: var(--ink); color: var(--ball); }
   h1, h2, h3 { font-weight: 900; font-stretch: 115%; line-height: 1.1; text-wrap: balance; }
   h2 { font-size: 1.35rem; }
@@ -69,7 +69,10 @@
 /* Trên nền xanh sân, viền tiêu điểm phải sáng mới thấy. */
 .cal-bar :focus-visible, body > header :focus-visible { outline-color: var(--ball); }
 
-body > footer { padding: 1.5rem var(--gutter) 2.5rem; font-size: 0.95rem; }
+/* Web app trên iPhone tràn lên sau đồng hồ: dải này giữ giờ và pin luôn nằm trên nền xanh khi cuộn. */
+body::before { content: ''; position: fixed; inset: 0 0 auto; z-index: 10; height: env(safe-area-inset-top); background: var(--court); }
+
+body > footer { padding: 1.5rem var(--gutter) calc(2.5rem + env(safe-area-inset-bottom)); font-size: 0.95rem; }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }

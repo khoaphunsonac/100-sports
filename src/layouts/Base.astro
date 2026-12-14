@@ -9,7 +9,7 @@ const { title, description, footer = true } = Astro.props;
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
@@ -17,6 +17,9 @@ const { title, description, footer = true } = Astro.props;
     <meta name="theme-color" content="#1d4f91" />
     <link rel="icon" href={`${homeUrl}favicon.svg`} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={`${homeUrl}apple-touch-icon.png`} />
+    <link rel="manifest" href={`${homeUrl}manifest.webmanifest`} />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="100 môn" />
   </head>
   <body>

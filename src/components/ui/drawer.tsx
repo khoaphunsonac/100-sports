@@ -281,10 +281,10 @@ export function Drawer({
     bottom: { x: 0, y: "100%" },
   } as const;
   const edgeClasses = {
-    left: "inset-y-3 left-3",
-    right: "inset-y-3 right-4",
+    left: "top-[max(0.75rem,env(safe-area-inset-top))] bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-[max(0.75rem,env(safe-area-inset-left))]",
+    right: "top-[max(0.75rem,env(safe-area-inset-top))] right-[max(1rem,env(safe-area-inset-right))] bottom-[max(0.75rem,env(safe-area-inset-bottom))]",
     top: "inset-x-3 top-3",
-    bottom: "right-4 bottom-4 left-3",
+    bottom: "right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] left-3",
   } as const;
   const handleClasses = {
     left: "right-0 top-1/2 h-32 w-12 -translate-y-1/2",
@@ -353,7 +353,7 @@ export function Drawer({
             style={
               horizontal
                 ? { width, maxWidth: "calc(100vw - 1.75rem)" }
-                : { height, maxHeight: "calc(100dvh - 1.75rem)" }
+                : { height, maxHeight: "calc(100dvh - 1.75rem - env(safe-area-inset-top) - env(safe-area-inset-bottom))" }
             }
             className={cn(
               "absolute flex flex-col overflow-hidden border-[3px] border-foreground bg-white shadow-[6px_6px_0_var(--ink)] outline-none",

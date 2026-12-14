@@ -27,7 +27,9 @@ export default function SportCalendar({ sports, total }: { sports: SportSummary[
   const statuses = Object.keys(STATUS) as Status[];
 
   const [sidebar, setSidebar] = useState(false);
+  // narrow: sidebar trượt đè lên bảng. short: điện thoại cầm ngang.
   const [narrow, setNarrow] = useState(false);
+  const [short, setShort] = useState(false);
   const [offCategories, setOffCategories] = useState<ReadonlySet<string>>(new Set());
   const [offStatuses, setOffStatuses] = useState<ReadonlySet<Status>>(new Set());
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
@@ -36,13 +38,22 @@ export default function SportCalendar({ sports, total }: { sports: SportSummary[
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const media = window.matchMedia('(max-width: 900px)');
-    const update = () => setNarrow(media.matches);
+    const width = window.matchMedia('(max-width: 900px)');
+    const height = window.matchMedia('(max-height: 480px)');
+    const update = () => {
+      setNarrow(width.matches || height.matches);
+      setShort(height.matches);
+    };
     update();
-    media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
+    width.addEventListener('change', update);
+    height.addEventListener('change', update);
+    return () => {
+      width.removeEventListener('change', update);
+      height.removeEventListener('change', update);
+    };
   }, []);
 
+  const sheet = narrow && !short;
   const needle = fold(query.trim());
   const matches = (s: SportSummary) => !needle || fold([s.name, s.category, ...s.places.map((p) => p.name)].join(' ')).includes(needle);
   const visible = new Map(
@@ -132,7 +143,7 @@ export default function SportCalendar({ sports, total }: { sports: SportSummary[
         <h1>{total} môn thể thao</h1>
         <div className="end">
           {filtered && !sidebar && (
-            <button type="button" className="btn" onClick={reset} aria-label={`Đang hiện ${visible.size} môn, bấm để hiện tất cả`}>
+            <button type="button" className="btn cal-reset" onClick={reset} aria-label={`Đang hiện ${visible.size} môn, bấm để hiện tất cả`}>
               {visible.size}<span className="label">môn đang hiện</span><Line d="M5 5l14 14M19 5l-14 14" />
             </button>
           )}
@@ -163,7 +174,7 @@ export default function SportCalendar({ sports, total }: { sports: SportSummary[
                 >
                   <span className="cal-top">
                     <span className="cal-num">{n}</span>
-                    {s.status !== 'du-dinh' && <span className="cal-tag">{s.status === 'da-choi' ? 'Đã chơi' : (s.day ?? 'Đã hẹn')}</span>}
+                    {s.status !== 'du-dinh' && <span className={cn('cal-tag', s.status === 'da-hen' && s.day && 'cal-date')}>{s.status === 'da-choi' ? 'Đã chơi' : (s.day ?? 'Đã hẹn')}</span>}
                     <span className="cal-icon" dangerouslySetInnerHTML={{ __html: s.icon }} />
                   </span>
                   <span className="cal-name"><span>{s.name}</span></span>
@@ -183,14 +194,14 @@ export default function SportCalendar({ sports, total }: { sports: SportSummary[
       <Drawer
         open={open}
         onOpenChange={setOpen}
-        side={narrow ? 'bottom' : 'right'}
+        side={sheet ? 'bottom' : 'right'}
         width={460}
         height={620}
-        showHandle={narrow}
+        showHandle={sheet}
         closeLabel="Đóng"
         headerStyle={{ background: picked && { 'du-dinh': 'var(--planned)', 'da-hen': 'var(--paper)', 'da-choi': 'var(--ball)' }[picked.status] }}
         title={
-          <span className={cn('flex items-center gap-3', narrow && 'pt-2')}>
+          <span className={cn('flex items-center gap-3', sheet && 'pt-2')}>
             {picked && <Icon svg={picked.icon} className="size-11" />}
             <span className="text-[1.7rem] leading-tight font-black">{picked?.name}</span>
           </span>
